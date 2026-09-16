@@ -1,0 +1,161 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  PATIENT
+  DOCTOR
+}
+
+enum VerificationStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+enum AppointmentStatus {
+  PENDING
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+enum AppointmentType {
+  IN_PERSON
+  TELEMEDICINE
+}
+
+enum LabTestStatus {
+  ORDERED
+  IN_PROGRESS
+  COMPLETED
+}
+
+// id is the Supabase Auth user id (auth.users.id) — not generated here.
+// Rows are created on first authenticated request; see src/middleware/auth.ts.
+model User {
+  id        String   @id
+  email     String   @unique
+  role      Role
+  name      String
+  phone     String?
+  createdAt DateTime @default(now())
+
+  doctorProfile DoctorProfile?
+  healthProfile HealthProfile?
+
+  patientAppointments Appointment[] @relation("PatientAppointments")
+  doctorAppointments  Appointment[] @relation("DoctorAppointments")
+
+  sentMessages     Message[] @relation("SentMessages")
+  receivedMessages Message[] @relation("ReceivedMessages")
+
+  patientPrescriptions Prescription[] @relation("PatientPrescriptions")
+  doctorPrescriptions  Prescription[] @relation("DoctorPrescriptions")
+
+  patientLabTests LabTest[] @relation("PatientLabTests")
+  doctorLabTests  LabTest[] @relation("DoctorLabTests")
+}
+
+model DoctorProfile {
+  id                 String             @id @default(uuid())
+  userId             String             @unique
+  user               User               @relation(fields: [userId], references: [id])
+  specialty          String
+  licenseNumber      String             @unique
+  verificationStatus VerificationStatus @default(PENDING)
+}
+
+// Collected during the patient onboarding flow (personal -> details -> coverage
+// screens), after signup and before the patient reaches their dashboard.
+model HealthProfile {
+  id           String    @id @default(uuid())
+  userId       String    @unique
+  user         User      @relation(fields: [userId], references: [id])
+  dateOfBirth  DateTime?
+  gender       String?
+  state        String?
+  city         String?
+  age          Int?
+  genotype     String?
+  bloodGroup   String?
+  conditions   String?
+  coverageType String?
+  policyId     String?
+  updatedAt    DateTime  @updatedAt
+}
+
+// The list of HMOs patients can pick as their coverageType on the coverage
+// screen. Kept as data (not an enum) so new HMOs can be added by inserting a
+// row here instead of shipping a code change.
+model Hmo {
+  id        String   @id @default(uuid())
+  name      String   @unique
+  createdAt DateTime @default(now())
+}
+
+model Appointment {
+  id          String            @id @default(uuid())
+  patientId   String
+  doctorId    String
+  patient     User              @relation("PatientAppointments", fields: [patientId], references: [id])
+  doctor      User              @relation("DoctorAppointments", fields: [doctorId], references: [id])
+  scheduledAt DateTime
+  status      AppointmentStatus @default(PENDING)
+  type        AppointmentType
+  createdAt   DateTime          @default(now())
+
+  @@unique([doctorId, scheduledAt])
+  @@index([patientId])
+}
+
+model Message {
+  id         String    @id @default(uuid())
+  senderId   String
+  receiverId String
+  sender     User      @relation("SentMessages", fields: [senderId], references: [id])
+  receiver   User      @relation("ReceivedMessages", fields: [receiverId], references: [id])
+  content    String
+  sentAt     DateTime  @default(now())
+  readAt     DateTime?
+
+  @@index([senderId, receiverId])
+}
+
+model Prescription {
+  id           String   @id @default(uuid())
+  patientId    String
+  doctorId     String
+  patient      User     @relation("PatientPrescriptions", fields: [patientId], references: [id])
+  doctor       User     @relation("DoctorPrescriptions", fields: [doctorId], references: [id])
+  medication   String
+  dosage       String
+  instructions String
+  issuedAt     DateTime @default(now())
+
+  @@index([patientId])
+}
+
+model LabTest {
+  id        String        @id @default(uuid())
+  patientId String
+  doctorId  String
+  patient   User          @relation("PatientLabTests", fields: [patientId], references: [id])
+  doctor    User          @relation("DoctorLabTests", fields: [doctorId], references: [id])
+  testType  String
+  status    LabTestStatus @default(ORDERED)
+  resultUrl String?
+  createdAt DateTime      @default(now())
+
+  @@index([patientId])
+}
