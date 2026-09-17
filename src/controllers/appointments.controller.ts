@@ -11,7 +11,7 @@ export const listAppointments = async (req: Request, res: Response) => {
     orderBy: { scheduledAt: 'desc' },
     include: {
       patient: { select: { id: true, name: true } },
-      doctor: { select: { id: true, name: true } },
+      doctor: { select: { id: true, name: true, doctorProfile: { select: { specialty: true } } } },
     },
   });
 

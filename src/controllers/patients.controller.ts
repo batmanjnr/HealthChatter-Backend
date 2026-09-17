@@ -58,7 +58,7 @@ export const getMyAppointments = async (req: Request, res: Response) => {
   const appointments = await prisma.appointment.findMany({
     where: { patientId: req.user!.id },
     orderBy: { scheduledAt: 'desc' },
-    include: { doctor: { select: { id: true, name: true } } },
+    include: { doctor: { select: { id: true, name: true, doctorProfile: { select: { specialty: true } } } } },
   });
   res.json(appointments);
 };
@@ -67,7 +67,7 @@ export const getMyPrescriptions = async (req: Request, res: Response) => {
   const prescriptions = await prisma.prescription.findMany({
     where: { patientId: req.user!.id },
     orderBy: { issuedAt: 'desc' },
-    include: { doctor: { select: { id: true, name: true } } },
+    include: { doctor: { select: { id: true, name: true, doctorProfile: { select: { specialty: true } } } } },
   });
   res.json(prescriptions);
 };
@@ -76,6 +76,10 @@ export const getMyMessages = async (req: Request, res: Response) => {
   const messages = await prisma.message.findMany({
     where: { OR: [{ senderId: req.user!.id }, { receiverId: req.user!.id }] },
     orderBy: { sentAt: 'desc' },
+    include: {
+      sender: { select: { id: true, name: true } },
+      receiver: { select: { id: true, name: true } },
+    },
   });
   res.json(messages);
 };

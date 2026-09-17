@@ -41,6 +41,17 @@ enum LabTestStatus {
   COMPLETED
 }
 
+enum ReferralStatus {
+  PENDING
+  SCHEDULED
+  COMPLETED
+}
+
+enum ProblemStatus {
+  ACTIVE
+  RESOLVED
+}
+
 // id is the Supabase Auth user id (auth.users.id) — not generated here.
 // Rows are created on first authenticated request; see src/middleware/auth.ts.
 model User {
@@ -65,6 +76,17 @@ model User {
 
   patientLabTests LabTest[] @relation("PatientLabTests")
   doctorLabTests  LabTest[] @relation("DoctorLabTests")
+
+  patientReferrals Referral[] @relation("PatientReferrals")
+  fromReferrals    Referral[] @relation("FromDoctorReferrals")
+  toReferrals      Referral[] @relation("ToDoctorReferrals")
+
+  availability Availability[]
+
+  patientEncounters Encounter[] @relation("PatientEncounters")
+  doctorEncounters  Encounter[] @relation("DoctorEncounters")
+
+  problems Problem[]
 }
 
 model DoctorProfile {
@@ -72,6 +94,7 @@ model DoctorProfile {
   userId             String             @unique
   user               User               @relation(fields: [userId], references: [id])
   specialty          String
+  hospital           String?
   licenseNumber      String             @unique
   verificationStatus VerificationStatus @default(PENDING)
 }
@@ -156,6 +179,63 @@ model LabTest {
   status    LabTestStatus @default(ORDERED)
   resultUrl String?
   createdAt DateTime      @default(now())
+
+  @@index([patientId])
+}
+
+// A referral either stays within the platform (toDoctorId set) or points to
+// an external specialty/facility described in free text (toDoctorId null).
+model Referral {
+  id           String         @id @default(uuid())
+  patientId    String
+  fromDoctorId String
+  toDoctorId   String?
+  patient      User           @relation("PatientReferrals", fields: [patientId], references: [id])
+  fromDoctor   User           @relation("FromDoctorReferrals", fields: [fromDoctorId], references: [id])
+  toDoctor     User?          @relation("ToDoctorReferrals", fields: [toDoctorId], references: [id])
+  toSpecialty  String
+  toFacility   String
+  reason       String
+  status       ReferralStatus @default(PENDING)
+  createdAt    DateTime       @default(now())
+
+  @@index([patientId])
+  @@index([fromDoctorId])
+  @@index([toDoctorId])
+}
+
+// One row per open time slot on a given day, e.g. day="Monday",
+// timeRange="9:00 AM - 12:00 PM". A day with no rows is unavailable.
+model Availability {
+  id        String @id @default(uuid())
+  doctorId  String
+  doctor    User   @relation(fields: [doctorId], references: [id])
+  day       String
+  timeRange String
+
+  @@index([doctorId])
+}
+
+model Encounter {
+  id        String   @id @default(uuid())
+  patientId String
+  doctorId  String
+  patient   User     @relation("PatientEncounters", fields: [patientId], references: [id])
+  doctor    User     @relation("DoctorEncounters", fields: [doctorId], references: [id])
+  type      AppointmentType
+  note      String
+  createdAt DateTime @default(now())
+
+  @@index([patientId])
+}
+
+model Problem {
+  id        String        @id @default(uuid())
+  patientId String
+  patient   User          @relation(fields: [patientId], references: [id])
+  name      String
+  status    ProblemStatus @default(ACTIVE)
+  since     DateTime      @default(now())
 
   @@index([patientId])
 }

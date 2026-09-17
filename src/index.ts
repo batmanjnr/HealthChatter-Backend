@@ -13,6 +13,7 @@ import { messagesRouter } from './routes/messages.routes.js';
 import { prescriptionsRouter } from './routes/prescriptions.routes.js';
 import { labTestsRouter } from './routes/labtests.routes.js';
 import { hmosRouter } from './routes/hmos.routes.js';
+import { referralsRouter } from './routes/referrals.routes.js';
 
 const app = express();
 
@@ -41,6 +42,7 @@ app.use('/messages', messagesRouter);
 app.use('/prescriptions', prescriptionsRouter);
 app.use('/lab-tests', labTestsRouter);
 app.use('/hmos', hmosRouter);
+app.use('/referrals', referralsRouter);
 
 app.use(notFoundHandler);
 app.use(errorHandler);

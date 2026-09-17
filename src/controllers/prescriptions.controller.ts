@@ -32,7 +32,7 @@ export const listPrescriptions = async (req: Request, res: Response) => {
     orderBy: { issuedAt: 'desc' },
     include: {
       patient: { select: { id: true, name: true } },
-      doctor: { select: { id: true, name: true } },
+      doctor: { select: { id: true, name: true, doctorProfile: { select: { specialty: true } } } },
     },
   });
 
