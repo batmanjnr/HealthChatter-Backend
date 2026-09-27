@@ -9,6 +9,7 @@ export const upsertHealthProfileSchema = z.object({
   genotype: z.enum(['AA', 'AS', 'SS', 'AC']).optional(),
   bloodGroup: z.enum(['O+', 'A+', 'B+', 'AB+']).optional(),
   conditions: z.string().trim().max(1000).optional(),
+  allergies: z.array(z.string().trim().min(1).max(100)).max(50).optional(),
   coverageType: z.string().trim().min(1).max(100).optional(),
   policyId: z.string().trim().max(100).optional(),
 });

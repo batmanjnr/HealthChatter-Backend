@@ -113,6 +113,7 @@ model HealthProfile {
   genotype     String?
   bloodGroup   String?
   conditions   String?
+  allergies    String[] @default([])
   coverageType String?
   policyId     String?
   updatedAt    DateTime  @updatedAt

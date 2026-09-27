@@ -53,35 +53,39 @@ export const authenticate = async (req: Request, _res: Response, next: NextFunct
 
   const email = claims.email ?? `${claims.sub}@unknown.local`;
 
-  // First authenticated request provisions the local User row; Supabase Auth
-  // remains the source of truth for the account itself.
-  let user;
-  try {
-    user = await prisma.user.upsert({
-      where: { id: claims.sub },
-      update: {},
-      create: {
-        id: claims.sub,
-        email,
-        name: claims.user_metadata?.name ?? claims.email ?? 'Unknown',
-        role,
-      },
-    });
-  } catch (err) {
-    const isDuplicateEmail =
-      typeof err === 'object' && err !== null && 'code' in err && err.code === 'P2002';
-    if (!isDuplicateEmail) {
-      throw err;
+  // The overwhelming majority of requests are from an already-provisioned
+  // user, so check with a plain read first — an upsert on every request
+  // would mean a write (and its round trip) on every single API call, not
+  // just the first one. Only fall back to provisioning when the row is
+  // genuinely missing.
+  let user = await prisma.user.findUnique({ where: { id: claims.sub } });
+
+  if (!user) {
+    try {
+      user = await prisma.user.create({
+        data: {
+          id: claims.sub,
+          email,
+          name: claims.user_metadata?.name ?? claims.email ?? 'Unknown',
+          role,
+        },
+      });
+    } catch (err) {
+      const isDuplicateEmail =
+        typeof err === 'object' && err !== null && 'code' in err && err.code === 'P2002';
+      if (!isDuplicateEmail) {
+        throw err;
+      }
+      // A local row already exists for this email under a different id — the
+      // Supabase account behind it was likely deleted and recreated (same
+      // email, new auth user id). Adopt the new id onto the existing row
+      // instead of failing; every FK to User cascades on update, so the
+      // account's appointments/messages/etc. stay attached.
+      user = await prisma.user.update({
+        where: { email },
+        data: { id: claims.sub },
+      });
     }
-    // A local row already exists for this email under a different id — the
-    // Supabase account behind it was likely deleted and recreated (same
-    // email, new auth user id). Adopt the new id onto the existing row
-    // instead of failing; every FK to User cascades on update, so the
-    // account's appointments/messages/etc. stay attached.
-    user = await prisma.user.update({
-      where: { email },
-      data: { id: claims.sub },
-    });
   }
 
   req.user = { id: user.id, role: user.role };
