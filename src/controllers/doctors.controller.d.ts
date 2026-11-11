@@ -1,0 +1,19 @@
+import type { Request, Response } from 'express';
+export declare const listDoctors: (req: Request, res: Response) => Promise<void>;
+export declare const getDoctorById: (req: Request, res: Response) => Promise<void>;
+export declare const getMe: (req: Request, res: Response) => Promise<void>;
+export declare const createProfile: (req: Request, res: Response) => Promise<void>;
+export declare const updateMe: (req: Request, res: Response) => Promise<void>;
+export declare const getMyAppointments: (req: Request, res: Response) => Promise<void>;
+export declare const getVerificationStatus: (req: Request, res: Response) => Promise<void>;
+export declare const getMyMessages: (req: Request, res: Response) => Promise<void>;
+export declare const getMyPatientById: (req: Request, res: Response) => Promise<void>;
+export declare const getMyPatients: (req: Request, res: Response) => Promise<void>;
+export declare const listMyAvailability: (req: Request, res: Response) => Promise<void>;
+export declare const addAvailabilitySlot: (req: Request, res: Response) => Promise<void>;
+export declare const deleteAvailabilitySlot: (req: Request, res: Response) => Promise<void>;
+export declare const clearAvailabilityDay: (req: Request, res: Response) => Promise<void>;
+export declare const listPatientEncounters: (req: Request, res: Response) => Promise<void>;
+export declare const addPatientEncounter: (req: Request, res: Response) => Promise<void>;
+export declare const listPatientProblems: (req: Request, res: Response) => Promise<void>;
+//# sourceMappingURL=doctors.controller.d.ts.map
