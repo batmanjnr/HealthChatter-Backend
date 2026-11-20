@@ -15,6 +15,9 @@ import { prescriptionsRouter } from './routes/prescriptions.routes.js';
 import { labTestsRouter } from './routes/labtests.routes.js';
 import { hmosRouter } from './routes/hmos.routes.js';
 import { referralsRouter } from './routes/referrals.routes.js';
+import { webRouter } from './routes/web.routes.js';
+import { prisma } from './lib/prisma.js';
+import { recordRequestMetrics } from './lib/metrics.js';
 
 const app = express();
 
@@ -28,7 +31,10 @@ const app = express();
 app.set('etag', false);
 
 app.use(cors());
-app.use(express.json());
+app.use(recordRequestMetrics);
+// File uploads arrive as base64 JSON (up to 5 MB files → ~7 MB bodies).
+app.use('/web/files', express.json({ limit: '8mb' }));
+app.use(express.json({ limit: '1mb' }));
 app.use((_req, res, next) => {
   res.set('Cache-Control', 'no-store');
   next();
@@ -53,6 +59,12 @@ app.get('/health', (_req, res) => {
   res.json({ status: 'ok' });
 });
 
+// Public: the HMO list for the website's sign-up form (shown before login).
+app.get('/web/public/hmos', async (_req, res) => {
+  const hmos = await prisma.hmo.findMany({ orderBy: { name: 'asc' }, select: { name: true } });
+  res.json(hmos.map((h) => h.name));
+});
+
 app.get('/docs.json', (_req, res) => {
   res.json(swaggerSpec);
 });
@@ -72,6 +84,7 @@ app.use('/prescriptions', prescriptionsRouter);
 app.use('/lab-tests', labTestsRouter);
 app.use('/hmos', hmosRouter);
 app.use('/referrals', referralsRouter);
+app.use('/web', webRouter);
 
 app.use(notFoundHandler);
 app.use(errorHandler);

@@ -12,9 +12,29 @@ datasource db {
   provider = "postgresql"
 }
 
+// PATIENT and DOCTOR can use both the mobile app and the website. Every
+// other role is website-only (the mobile app turns them away at login) and
+// can't be self-assigned at signup — those accounts are created by an admin.
 enum Role {
   PATIENT
   DOCTOR
+  NURSE
+  CHW
+  RECEPTIONIST
+  PHARMACIST
+  LAB_SCIENTIST
+  BILLING_OFFICER
+  FACILITY_ADMIN
+  CLAIMS_OFFICER
+  MODERATOR
+  COMPLIANCE_OFFICER
+  SUPER_ADMIN
+}
+
+enum AccountStatus {
+  ACTIVE
+  PENDING_VERIFICATION
+  SUSPENDED
 }
 
 enum VerificationStatus {
@@ -61,6 +81,15 @@ model User {
   name      String
   phone     String?
   createdAt DateTime @default(now())
+
+  // Website-facing account fields. The role above is the source of truth —
+  // Supabase user_metadata is only read once, when the row is first created.
+  status    AccountStatus @default(ACTIVE)
+  facility  String?
+  specialty String?
+  license   String?
+  payer     String?
+  healthId  String?       @unique
 
   doctorProfile DoctorProfile?
   healthProfile HealthProfile?
@@ -239,4 +268,47 @@ model Problem {
   since     DateTime      @default(now())
 
   @@index([patientId])
+}
+
+// Generic store for the website's operational data (wards, claims, invoices,
+// audit log, ...). Each row belongs to a named collection and holds the
+// record as JSON, so the web screens can read and write it through
+// /web/collections/:collection without a dedicated table per screen.
+model WebRecord {
+  collection String
+  id         String
+  data       Json
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@id([collection, id])
+  @@index([collection, createdAt])
+}
+
+// One row per user, per day, per channel (website or mobile app) they were
+// active on. Feeds the admin "Daily active users" / "Channels" figures and
+// the "Active sessions" list in Settings.
+model UserActivity {
+  userId     String
+  day        DateTime @db.Date
+  channel    String // WEB | APP
+  lastSeenAt DateTime @default(now())
+
+  @@id([userId, day, channel])
+  @@index([day])
+}
+
+// Files uploaded on the website (licences, IDs, documents), up to 5 MB each.
+// Visible to the uploader, platform roles, and staff of the uploader's hospital.
+model WebFile {
+  id        String   @id @default(uuid())
+  ownerId   String
+  facility  String?
+  name      String
+  mime      String
+  size      Int
+  data      Bytes
+  createdAt DateTime @default(now())
+
+  @@index([ownerId])
 }

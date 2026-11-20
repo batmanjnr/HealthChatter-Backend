@@ -1,0 +1,522 @@
+[
+ {
+  "collection": "consentTypes",
+  "id": "con-1",
+  "data": {
+   "value": "Account"
+  }
+ },
+ {
+  "collection": "consentTypes",
+  "id": "con-2",
+  "data": {
+   "value": "Privacy notice"
+  }
+ },
+ {
+  "collection": "consentTypes",
+  "id": "con-3",
+  "data": {
+   "value": "Telemedicine"
+  }
+ },
+ {
+  "collection": "consentTypes",
+  "id": "con-4",
+  "data": {
+   "value": "Record sharing across facilities"
+  }
+ },
+ {
+  "collection": "consentTypes",
+  "id": "con-5",
+  "data": {
+   "value": "Lab result sharing"
+  }
+ },
+ {
+  "collection": "consentTypes",
+  "id": "con-6",
+  "data": {
+   "value": "Insurance information sharing"
+  }
+ },
+ {
+  "collection": "consentTypes",
+  "id": "con-7",
+  "data": {
+   "value": "AI interaction"
+  }
+ },
+ {
+  "collection": "consentTypes",
+  "id": "con-8",
+  "data": {
+   "value": "Marketing"
+  }
+ },
+ {
+  "collection": "drugFormulary",
+  "id": "drug-1",
+  "data": {
+   "name": "Lisinopril",
+   "allergyFlags": [],
+   "dosageOptions": [
+    "5mg",
+    "10mg",
+    "20mg"
+   ],
+   "interactsWith": [
+    "Ibuprofen",
+    "Potassium Chloride"
+   ],
+   "frequencyOptions": [
+    "Once daily"
+   ]
+  }
+ },
+ {
+  "collection": "drugFormulary",
+  "id": "drug-2",
+  "data": {
+   "name": "Amoxicillin",
+   "allergyFlags": [
+    "Penicillin"
+   ],
+   "dosageOptions": [
+    "250mg",
+    "500mg"
+   ],
+   "interactsWith": [],
+   "frequencyOptions": [
+    "Twice daily",
+    "Three times daily"
+   ]
+  }
+ },
+ {
+  "collection": "drugFormulary",
+  "id": "drug-3",
+  "data": {
+   "name": "Ibuprofen",
+   "allergyFlags": [],
+   "dosageOptions": [
+    "200mg",
+    "400mg"
+   ],
+   "interactsWith": [
+    "Lisinopril",
+    "Warfarin",
+    "Aspirin"
+   ],
+   "frequencyOptions": [
+    "As needed",
+    "Three times daily"
+   ]
+  }
+ },
+ {
+  "collection": "drugFormulary",
+  "id": "drug-4",
+  "data": {
+   "name": "Metformin",
+   "allergyFlags": [],
+   "dosageOptions": [
+    "500mg",
+    "850mg",
+    "1000mg"
+   ],
+   "interactsWith": [],
+   "frequencyOptions": [
+    "Once daily",
+    "Twice daily"
+   ]
+  }
+ },
+ {
+  "collection": "drugFormulary",
+  "id": "drug-5",
+  "data": {
+   "name": "Warfarin",
+   "allergyFlags": [],
+   "dosageOptions": [
+    "1mg",
+    "2mg",
+    "5mg"
+   ],
+   "interactsWith": [
+    "Ibuprofen",
+    "Aspirin",
+    "Amoxicillin"
+   ],
+   "frequencyOptions": [
+    "Once daily"
+   ]
+  }
+ },
+ {
+  "collection": "drugFormulary",
+  "id": "drug-6",
+  "data": {
+   "name": "Aspirin",
+   "allergyFlags": [
+    "Aspirin"
+   ],
+   "dosageOptions": [
+    "75mg",
+    "300mg"
+   ],
+   "interactsWith": [
+    "Warfarin",
+    "Ibuprofen"
+   ],
+   "frequencyOptions": [
+    "Once daily",
+    "As needed"
+   ]
+  }
+ },
+ {
+  "collection": "drugFormulary",
+  "id": "drug-7",
+  "data": {
+   "name": "Sulfamethoxazole",
+   "allergyFlags": [
+    "Sulfa drugs"
+   ],
+   "dosageOptions": [
+    "400mg",
+    "800mg"
+   ],
+   "interactsWith": [],
+   "frequencyOptions": [
+    "Twice daily"
+   ]
+  }
+ },
+ {
+  "collection": "drugFormulary",
+  "id": "drug-8",
+  "data": {
+   "name": "Salbutamol Inhaler",
+   "allergyFlags": [],
+   "dosageOptions": [
+    "100mcg"
+   ],
+   "interactsWith": [],
+   "frequencyOptions": [
+    "As needed"
+   ]
+  }
+ },
+ {
+  "collection": "complianceChecklist",
+  "id": "cc-5",
+  "data": {
+   "done": false,
+   "item": "Data retention policy",
+   "order": 4
+  }
+ },
+ {
+  "collection": "complianceChecklist",
+  "id": "cc-6",
+  "data": {
+   "done": false,
+   "item": "Breach response plan tested",
+   "order": 5
+  }
+ },
+ {
+  "collection": "complianceChecklist",
+  "id": "cc-7",
+  "data": {
+   "done": false,
+   "item": "Annual NDPA audit filed",
+   "order": 6
+  }
+ },
+ {
+  "collection": "facilities",
+  "id": "fac-4",
+  "data": {
+   "name": "Synlab Diagnostics, Ikeja",
+   "type": "Laboratory",
+   "regNo": "",
+   "state": "Lagos",
+   "status": "VERIFIED",
+   "aliases": [
+    "Synlab"
+   ]
+  }
+ },
+ {
+  "collection": "facilities",
+  "id": "fac-5",
+  "data": {
+   "name": "HealthPlus Pharmacy, Yaba",
+   "type": "Pharmacy",
+   "regNo": "",
+   "state": "Lagos",
+   "status": "VERIFIED",
+   "aliases": [
+    "HealthPlus"
+   ]
+  }
+ },
+ {
+  "collection": "facilities",
+  "id": "fac-2",
+  "data": {
+   "name": "Reddington Hospital, VI",
+   "type": "Private hospital",
+   "regNo": "",
+   "state": "Lagos",
+   "status": "VERIFIED"
+  }
+ },
+ {
+  "collection": "hmos",
+  "id": "hmo-1",
+  "data": {
+   "name": "NHIA (FSSHIP)",
+   "type": "Government",
+   "accredited": true,
+   "integration": "Not configured"
+  }
+ },
+ {
+  "collection": "hmos",
+  "id": "hmo-2",
+  "data": {
+   "name": "AXA Mansard Health",
+   "type": "Private HMO",
+   "accredited": true,
+   "integration": "Not configured"
+  }
+ },
+ {
+  "collection": "hmos",
+  "id": "hmo-3",
+  "data": {
+   "name": "Hygeia HMO",
+   "type": "Private HMO",
+   "accredited": true,
+   "integration": "Not configured"
+  }
+ },
+ {
+  "collection": "hmos",
+  "id": "hmo-4",
+  "data": {
+   "name": "Reliance Health",
+   "type": "Private HMO",
+   "accredited": true,
+   "integration": "Not configured"
+  }
+ },
+ {
+  "collection": "hmos",
+  "id": "hmo-5",
+  "data": {
+   "name": "Lagos State Health Scheme (Ilera Eko)",
+   "type": "State scheme",
+   "accredited": true,
+   "integration": "Not configured"
+  }
+ },
+ {
+  "collection": "facilities",
+  "id": "fac-3",
+  "data": {
+   "name": "PHC Ikeja",
+   "type": "Primary health centre",
+   "regNo": "",
+   "state": "Lagos",
+   "status": "VERIFIED",
+   "aliases": [
+    "PHC Ikeja"
+   ]
+  }
+ },
+ {
+  "collection": "integrations",
+  "id": "ig-1",
+  "data": {
+   "name": "NIMC (NIN verification)",
+   "status": "NOT_CONFIGURED",
+   "latency": "—"
+  }
+ },
+ {
+  "collection": "integrations",
+  "id": "ig-2",
+  "data": {
+   "name": "NHIA claims gateway",
+   "status": "NOT_CONFIGURED",
+   "latency": "—"
+  }
+ },
+ {
+  "collection": "integrations",
+  "id": "ig-3",
+  "data": {
+   "name": "Paystack",
+   "status": "NOT_CONFIGURED",
+   "latency": "—"
+  }
+ },
+ {
+  "collection": "integrations",
+  "id": "ig-4",
+  "data": {
+   "name": "Flutterwave",
+   "status": "NOT_CONFIGURED",
+   "latency": "—"
+  }
+ },
+ {
+  "collection": "integrations",
+  "id": "ig-5",
+  "data": {
+   "name": "Termii SMS / USSD",
+   "status": "NOT_CONFIGURED",
+   "latency": "—"
+  }
+ },
+ {
+  "collection": "integrations",
+  "id": "ig-6",
+  "data": {
+   "name": "FHIR R4 server",
+   "status": "NOT_CONFIGURED",
+   "latency": "—"
+  }
+ },
+ {
+  "collection": "integrations",
+  "id": "ig-7",
+  "data": {
+   "name": "NCDC surveillance feed",
+   "status": "NOT_CONFIGURED",
+   "latency": "—"
+  }
+ },
+ {
+  "collection": "processors",
+  "id": "pr-1",
+  "data": {
+   "dpa": "NOT_RECORDED",
+   "vendor": "Supabase (Auth & DB)",
+   "purpose": "Identity & clinical DB",
+   "location": "EU (Frankfurt)",
+   "transfer": "Not recorded"
+  }
+ },
+ {
+  "collection": "specialties",
+  "id": "spe-1",
+  "data": {
+   "value": "General Practice"
+  }
+ },
+ {
+  "collection": "specialties",
+  "id": "spe-2",
+  "data": {
+   "value": "Cardiology"
+  }
+ },
+ {
+  "collection": "specialties",
+  "id": "spe-3",
+  "data": {
+   "value": "Pediatrics"
+  }
+ },
+ {
+  "collection": "specialties",
+  "id": "spe-4",
+  "data": {
+   "value": "Dermatology"
+  }
+ },
+ {
+  "collection": "specialties",
+  "id": "spe-5",
+  "data": {
+   "value": "Dentistry"
+  }
+ },
+ {
+  "collection": "specialties",
+  "id": "spe-6",
+  "data": {
+   "value": "Gynecology"
+  }
+ },
+ {
+  "collection": "complianceChecklist",
+  "id": "cc-1",
+  "data": {
+   "done": false,
+   "item": "NDPC registration",
+   "order": 0
+  }
+ },
+ {
+  "collection": "complianceChecklist",
+  "id": "cc-2",
+  "data": {
+   "done": false,
+   "item": "Privacy notice published",
+   "order": 1
+  }
+ },
+ {
+  "collection": "complianceChecklist",
+  "id": "cc-3",
+  "data": {
+   "done": false,
+   "item": "DPIA — telemedicine",
+   "order": 2
+  }
+ },
+ {
+  "collection": "complianceChecklist",
+  "id": "cc-4",
+  "data": {
+   "done": false,
+   "item": "DPIA — AI assistant",
+   "order": 3
+  }
+ },
+ {
+  "collection": "platformSettings",
+  "id": "security",
+  "data": {
+   "pw": "10",
+   "ipAllow": false,
+   "lockout": "5",
+   "session": "30",
+   "mfaStaff": true,
+   "lastPenTest": null,
+   "mfaPatients": false,
+   "nextPenTest": null
+  }
+ },
+ {
+  "collection": "facilities",
+  "id": "fac-1",
+  "data": {
+   "name": "Lagos University Teaching Hospital",
+   "type": "Tertiary hospital",
+   "regNo": "",
+   "state": "Lagos",
+   "status": "VERIFIED",
+   "aliases": [
+    "LUTH"
+   ]
+  }
+ }
+]

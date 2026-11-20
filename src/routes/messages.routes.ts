@@ -6,7 +6,14 @@ import { getThread, markThreadRead, sendMessage } from '../controllers/messages.
 
 export const messagesRouter = Router();
 
-messagesRouter.use(requireRole('PATIENT', 'DOCTOR'));
+// Every signed-in role can message (website staff too); patients and doctors
+// use the same endpoints from the mobile app.
+messagesRouter.use(
+  requireRole(
+    'PATIENT', 'DOCTOR', 'NURSE', 'CHW', 'RECEPTIONIST', 'PHARMACIST', 'LAB_SCIENTIST',
+    'BILLING_OFFICER', 'FACILITY_ADMIN', 'CLAIMS_OFFICER', 'MODERATOR', 'COMPLIANCE_OFFICER', 'SUPER_ADMIN',
+  ),
+);
 
 /**
  * @openapi

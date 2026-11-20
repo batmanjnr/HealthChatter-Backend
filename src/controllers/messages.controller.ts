@@ -1,6 +1,7 @@
 import type { Request, Response } from 'express';
 import { prisma } from '../lib/prisma.js';
 import { ApiError } from '../utils/ApiError.js';
+import { notify } from '../lib/notify.js';
 import type { SendMessageInput } from '../schemas/message.schema.js';
 
 export const sendMessage = async (req: Request, res: Response) => {
@@ -18,6 +19,8 @@ export const sendMessage = async (req: Request, res: Response) => {
   const message = await prisma.message.create({
     data: { senderId: req.user!.id, receiverId, content },
   });
+  const sender = await prisma.user.findUnique({ where: { id: req.user!.id }, select: { name: true } });
+  await notify(receiverId, `New message from ${sender?.name ?? 'someone'}`, content.slice(0, 120));
 
   res.status(201).json(message);
 };
