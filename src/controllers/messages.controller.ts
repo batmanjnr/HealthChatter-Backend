@@ -38,3 +38,15 @@ export const getThread = async (req: Request, res: Response) => {
 
   res.json(messages);
 };
+
+export const markThreadRead = async (req: Request, res: Response) => {
+  const otherUserId = req.params.userId as string;
+  const currentUserId = req.user!.id;
+
+  await prisma.message.updateMany({
+    where: { senderId: otherUserId, receiverId: currentUserId, readAt: null },
+    data: { readAt: new Date() },
+  });
+
+  res.status(204).send();
+};

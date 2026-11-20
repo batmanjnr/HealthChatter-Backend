@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { requireRole } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
 import { sendMessageSchema } from '../schemas/message.schema.js';
-import { getThread, sendMessage } from '../controllers/messages.controller.js';
+import { getThread, markThreadRead, sendMessage } from '../controllers/messages.controller.js';
 
 export const messagesRouter = Router();
 
@@ -61,3 +61,23 @@ messagesRouter.post('/', validate(sendMessageSchema), sendMessage);
  *         $ref: '#/components/responses/Unauthorized'
  */
 messagesRouter.get('/:userId', getThread);
+
+/**
+ * @openapi
+ * /messages/{userId}/read:
+ *   patch:
+ *     tags: [Messages]
+ *     summary: Mark every message from this user as read
+ *     security: [{ bearerAuth: [] }]
+ *     parameters:
+ *       - in: path
+ *         name: userId
+ *         required: true
+ *         schema: { type: string, format: uuid }
+ *     responses:
+ *       204:
+ *         description: Marked as read
+ *       401:
+ *         $ref: '#/components/responses/Unauthorized'
+ */
+messagesRouter.patch('/:userId/read', markThreadRead);
